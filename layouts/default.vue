@@ -11,12 +11,6 @@
 
           <span class="logo-plus">+</span>
 
-          <!-- <img
-            v-if="marcaLogo"
-            :src="marcaLogo"
-            :alt="`Logo ${campusName}`"
-            class="logo-marca"
-          /> -->
           <img
             src="/images/logoYduqs.webp"
             alt="Logo Yduqs"
@@ -33,42 +27,16 @@
 </template>
 
 <script setup lang="ts">
-import { useRoute, useRouter } from "vue-router";
-import { computed, watchEffect } from "vue";
-
-const route = useRoute();
-const router = useRouter();
-
-const marcaMap: Record<string, string> = {
-  estacio: "Estácio",
-  wyden: "Wyden",
-  idomed: "Idomed",
-  ibmec: "Ibmec",
-};
-
-const slug = computed(() => route.params.marca as string);
-
-const campusName = computed(() => marcaMap[slug.value] || null);
-
-// Se não houver campusName válido, redireciona para estacio
-watchEffect(() => {
-  if (!campusName.value) {
-    router.replace(`/estacio${route.path.replace(/^\/[^/]+/, "")}`);
-  }
-});
-
-useHead({
-  title: campusName.value ? `Hemocione + ${campusName.value}` : "Hemocione",
-});
-
-const marcaLogo = computed(() => {
-  return slug.value ? `/images/logo${capitalize(slug.value)}.png` : null;
-});
-
-function capitalize(str: string): string {
-  if (!str) return "";
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}
+// Este layout NAO pode depender de rota: a estrutura do site e plana e a marca
+// nao existe mais como parametro de rota.
+//
+// A versao anterior lia `route.params.marca` e, quando nao achava — ou seja,
+// SEMPRE, depois do achatamento — fazia `router.replace("/estacio" + resto)`.
+// Combinado com o redirect 301 de /estacio para /, isso engolia toda navegacao:
+// clicar em qualquer botao levava para /estacio, que voltava para /, e os botoes
+// pareciam inertes.
+//
+// O titulo de cada pagina vem do useHead da propria pagina.
 </script>
 
 <style scoped>
