@@ -1,3 +1,32 @@
+/**
+ * Este site nao tem ambiente de dev proprio: so existe em producao. Para poder
+ * testar o fluxo inteiro contra os servicos de DEV, as URLs sao derivadas do
+ * VERCEL_ENV — mesmo padrao que competitions e can-donate ja usam.
+ *
+ * production  -> aponta para os servicos de producao
+ * preview/dev -> aponta para os servicos .d.hemocione.com.br
+ *
+ * Qualquer uma pode ser sobrescrita por env var, entao nao e preciso editar
+ * codigo para apontar um deploy especifico para outro lugar.
+ */
+const isProduction = process.env.VERCEL_ENV === "production";
+
+const hosts = isProduction
+  ? {
+      copa: "https://copa.hemocione.com.br",
+      copaSlug: "trote-solidario-yduqs-20262",
+      possoDoar: "https://possodoar.hemocione.com.br",
+      eventos: "https://eventos.hemocione.com.br",
+      ondeDoar: "https://ondedoar.hemocione.com.br",
+    }
+  : {
+      copa: "https://copa.d.hemocione.com.br",
+      copaSlug: "trote-solidario-yduqs-20262",
+      possoDoar: "https://possodoar.d.hemocione.com.br",
+      eventos: "https://eventos.d.hemocione.com.br",
+      ondeDoar: "https://ondedoar.d.hemocione.com.br",
+    };
+
 export default defineNuxtConfig({
   devtools: { enabled: true },
 
@@ -27,13 +56,13 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      copaHemocione: process.env.COPA_HEMOCIONE || "https://copa.hemocione.com.br",
-      // TODO(A1): trocar pelo slug real da copa cadastrada pelo Lucas.
-      copaSlug: process.env.COPA_SLUG || "trote-solidario-yduqs-20262",
-      possoDoar: process.env.POSSO_DOAR || "https://possodoar.hemocione.com.br",
-      subscriptionBase:
-        process.env.SUBSCRIPTION_BASE || "https://eventos.hemocione.com.br",
-      ondeDoar: process.env.ONDE_DOAR || "https://ondedoar.hemocione.com.br",
+      copaHemocione: process.env.COPA_HEMOCIONE || hosts.copa,
+      // TODO(A1): trocar pelo slug real da copa de PRODUCAO quando o Lucas
+      // confirmar. O slug de dev abaixo e o cadastrado para teste.
+      copaSlug: process.env.COPA_SLUG || hosts.copaSlug,
+      possoDoar: process.env.POSSO_DOAR || hosts.possoDoar,
+      subscriptionBase: process.env.SUBSCRIPTION_BASE || hosts.eventos,
+      ondeDoar: process.env.ONDE_DOAR || hosts.ondeDoar,
     },
   },
 
