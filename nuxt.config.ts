@@ -28,8 +28,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       copaHemocione: process.env.COPA_HEMOCIONE || "https://copa.hemocione.com.br",
-      // TODO(A1): trocar pelo slug real da copa cadastrada pelo Lucas.
-      copaSlug: process.env.COPA_SLUG || "trote-solidario-yduqs-20262",
+      copaSlug: process.env.COPA_SLUG || "yduqs-2026",
       possoDoar: process.env.POSSO_DOAR || "https://possodoar.hemocione.com.br",
       subscriptionBase:
         process.env.SUBSCRIPTION_BASE || "https://eventos.hemocione.com.br",
