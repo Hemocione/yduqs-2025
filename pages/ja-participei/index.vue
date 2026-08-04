@@ -15,8 +15,8 @@
         <li>Sua <strong>matrícula</strong>.</li>
         <li>Sua <strong>unidade</strong>, para escolher o time certo.</li>
         <li>
-          Um <strong>registro da sua ida</strong>: uma selfie no local, foto do
-          comprovante ou da pulseira. Serve qualquer um.
+          Um <strong>registro de participação</strong>: uma selfie no local,
+          foto do comprovante ou da pulseira. Serve qualquer um.
         </li>
       </ol>
 
