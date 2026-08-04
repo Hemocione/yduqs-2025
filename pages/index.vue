@@ -5,7 +5,8 @@
 
       <p>
         Pelo <strong>4º ano seguido</strong>, a campanha de doação de sangue do
-        grupo YDUQS está de pé — e a sua participação é o que faz ela funcionar.
+        Instituto YDUQS está de pé — e a sua participação é o que faz ela
+        funcionar.
       </p>
 
       <p>
@@ -40,7 +41,7 @@
     <div class="campaign-actions">
       <CardButton label="Quero participar" @click="goTo('/quero-participar')" />
       <CardButton
-        label="Já participei ou estou participando agora"
+        label="Enviar meu comprovante"
         icon="/images/check.svg"
         @click="goTo('/ja-participei')"
       />
